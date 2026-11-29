@@ -1,0 +1,25 @@
+import java.util.Arrays;
+
+class Solution {
+    public int maxFrequency(int[] nums, int k) {
+        Arrays.sort(nums);
+        
+        int left = 0;
+        long windowSum = 0;
+        int maxFreq = 0;
+        
+        for (int right = 0; right < nums.length; right++) {
+            long target = nums[right];
+            windowSum += target;
+            
+            while ((long) (right - left + 1) * target - windowSum > k) {
+                windowSum -= nums[left];
+                left++;
+            }
+            
+            maxFreq = Math.max(maxFreq, right - left + 1);
+        }
+        
+        return maxFreq;
+    }
+}
